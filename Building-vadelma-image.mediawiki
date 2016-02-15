@@ -1,0 +1,34 @@
+= Build Angstrom Vadelma for Raspberry Pi=
+
+This setup has been tested on Debian Wheezy. But it will 
+probably work on all Linux distributions supported by openembedded.
+
+== Install build dependencies ==
+
+ $ sudo apt-get install gawk wget git-core diffstat unzip texinfo \
+ build-essential chrpath libsdl1.2-dev xterm uuid cvs bc vorbis-tools \
+ sox espeak uuid-dev
+
+== Configure bash ==
+The openembedded build environment only works with bash.
+
+To work around this issue call "sudo dpkg-reconfigure dash" and select No when it asks you to install dash as /bin/sh.
+
+This issue is described for Ubuntu and Debian here: http://www.openembedded.org/wiki/OEandYourDistro#Ubuntu
+
+== Install repo tool ==
+
+ $ mkdir ~/bin
+ $ PATH=~/bin:$PATH
+ $ curl http://commondatastorage.googleapis.com/git-repo-downloads/repo > ~/bin/repo
+ $ chmod a+x ~/bin/repo
+
+== Build Vadelma image ==
+
+Change <b>MACHINE=raspberrypi</b> to <b>MACHINE=raspberrypi2</b> below if you wish to build for the RPI2.
+ 
+ $ git clone https://github.com/kolibre/setup-scripts
+ $ repo init -u git://github.com/kolibre/angstrom-manifest -b vadelma
+ $ repo sync
+ $ MACHINE=raspberrypi . ./setup-environment
+ $ MACHINE=raspberrypi bitbake vadelma
