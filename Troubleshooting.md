@@ -14,3 +14,7 @@ Linux users can run a single command in a terminal and replace the encoding. Ope
 ### Windows
 
 Windows users have a harder time changing the encoding type. They must open each .smil and .html file in a text editor, search for all occurrences of 'windows-1252' and replace it with 'iso-8859-1'.
+
+## SSH login to Vadelma
+
+TODO
