@@ -25,15 +25,20 @@ On a Ubuntu machine, do the following steps:
 
 1. Generate keys if you haven't done it already. Follow the instructions here https://help.ubuntu.com/community/SSH/OpenSSH/Keys
 
-2. Insert the SD-card into the Linux machine. Ubuntu automatically mounts the SD-card and by if you run to command `mount` you should see something similar to this:
-
-3. Copy this public SSH key to the SD-card. Remember to change all occurrences of `<user>` with you username.
+2. Insert the SD-card into the Linux machine. Ubuntu automatically mounts the SD-card and if you run the `mount` command you should see something similar to this:
 
  ```
- $ sudo mkdir /media/<user>/system/home/root/.ssh
- $ sudo chmod 700 /media/<user>/system/home/root/.ssh
- $ sudo cp /home/<user>/.ssh/id_rsa.pub /media/<user>/system/home/root/.ssh/authorized_keys
- $ sudo chmod 600 /media/<user>/system/home/root/.ssh/authorized_keys
+ /dev/sdc2 on /media/<user>/7a543578-0ad2-4d1e-9d85-77276892f336 type ext4 (rw,nosuid,nodev,uhelper=udisks2)
+ /dev/sdc1 on /media/<user>/raspberrypi type vfat (rw,nosuid,nodev,uid=1000,gid=1000,shortname=mixed,dmask=0077,utf8=1,showexec,flush,uhelper=udisks2)
+ ```
+
+3. Copy the public SSH key to the SD-card. Remember to change all occurrences of `<user>` with you username from the output above.
+
+ ```
+ $ sudo mkdir /media/<user>/7a543578-0ad2-4d1e-9d85-77276892f336/home/root/.ssh
+ $ sudo chmod 700 /media/<user>/7a543578-0ad2-4d1e-9d85-77276892f336/home/root/.ssh
+ $ sudo cp /home/<user>/.ssh/id_rsa.pub /media/<user>/7a543578-0ad2-4d1e-9d85-77276892f336/home/root/.ssh/authorized_keys
+ $ sudo chmod 600 /media/<user>/7a543578-0ad2-4d1e-9d85-77276892f336/home/root/.ssh/authorized_keys
  ```
 
 4. Unmount the SD-card, boot up Vadelma and login. Remember to substitute `<raspberrypy-ip>` with the IP address assigned to your RaspberryPi.
