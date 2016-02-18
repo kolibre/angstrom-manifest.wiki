@@ -9,7 +9,9 @@ If the book is on a local storage media, i.e. USB disk, one can easily change th
 
 Linux users can run a single command in a terminal and replace the encoding. Open the terminal, go to the directory where the book is and run the command below.
 
-    sed -i 's/windows-1252/iso-8859-1/' *.smil *.html
+```
+$ sed -i 's/windows-1252/iso-8859-1/' *.smil *.html
+```
 
 ### Windows
 
@@ -17,4 +19,25 @@ Windows users have a harder time changing the encoding type. They must open each
 
 ## SSH login to Vadelma
 
-TODO
+Vadelma does not support SSH login by default, but one can alter the file system on the SD-card and setup key-based SSH logins. It requires the you have private-public SSH keys generated and root access to a Linux system with a Sd-card reader.
+
+On a Ubuntu machine, do the following steps:
+
+1. Generate keys if you haven't done it already. Follow the instructions here https://help.ubuntu.com/community/SSH/OpenSSH/Keys
+
+2. Insert the SD-card into the Linux machine. Ubuntu automatically mounts the SD-card and by if you run to command `mount` you should see something similar to this:
+
+3. Copy this public SSH key to the SD-card. Remember to change all occurrences of `<user>` with you username.
+
+ ```
+ $ sudo mkdir /media/<user>/system/home/root/.ssh
+ $ sudo chmod 700 /media/<user>/system/home/root/.ssh
+ $ sudo cp /home/<user>/.ssh/id_rsa.pub /media/<user>/system/home/root/.ssh/authorized_keys
+ $ sudo chmod 600 /media/<user>/system/home/root/.ssh/authorized_keys
+ ```
+
+4. Unmount the SD-card, boot up Vadelma and login. Remember to substitute `<raspberrypy-ip>` with the IP address assigned to your RaspberryPi.
+
+ ``` 
+ $ ssh root@<raspberrypi-ip>
+ ```
