@@ -19,7 +19,7 @@ Windows users have a harder time changing the encoding type. They must open each
 
 ## SSH login to Vadelma
 
-Vadelma does not support SSH login by default, but one can alter the file system on the SD-card and setup key-based SSH logins. It requires the you have private-public SSH keys generated and root access to a Linux system with a SD-card reader.
+Vadelma does not support SSH login by default, but one can alter the file system on the SD-card and setup key-based SSH logins. It requires that you have private-public SSH keys generated and root access to a Linux system with a SD-card reader.
 
 On a Ubuntu machine, do the following steps:
 
