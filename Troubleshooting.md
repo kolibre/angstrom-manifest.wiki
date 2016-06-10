@@ -25,14 +25,14 @@ On a Ubuntu machine, do the following steps:
 
 1. Generate keys if you haven't done it already. Follow the instructions here https://help.ubuntu.com/community/SSH/OpenSSH/Keys
 
-2. Insert the SD-card into the Linux machine. Ubuntu automatically mounts the SD-card and if you run the `mount` command you should see something similar to this:
+2. Insert the SD-card into the Linux machine. Ubuntu automatically mounts the SD-card and if you run the `mount` command you should see something similar to this: Remember to change all occurrences of `<user>` with your username.
 
  ```
  /dev/sdc2 on /media/<user>/7a543578-0ad2-4d1e-9d85-77276892f336 type ext4 (rw,nosuid,nodev,uhelper=udisks2)
  /dev/sdc1 on /media/<user>/raspberrypi type vfat (rw,nosuid,nodev,uid=1000,gid=1000,shortname=mixed,dmask=0077,utf8=1,showexec,flush,uhelper=udisks2)
  ```
 
-3. Copy the public SSH key to the SD-card. Remember to change all occurrences of `<user>` with your username from the output above.
+3. Copy the public SSH key to the SD-card. Remember to change all occurrences of `<user>` with your username.
 
  ```
  $ sudo mkdir /media/<user>/7a543578-0ad2-4d1e-9d85-77276892f336/home/root/.ssh
