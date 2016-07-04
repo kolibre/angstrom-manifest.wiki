@@ -23,9 +23,9 @@ This issue is described for Ubuntu and Debian here: http://www.openembedded.org/
 
 == Build Vadelma image ==
 
-Change <b>MACHINE=raspberrypi</b> to <b>MACHINE=raspberrypi2</b> below if you wish to build for the RPI2.
+Change <b>MACHINE=raspberrypi</b> to <b>MACHINE=raspberrypi2</b> or <b>MACHINE=raspberrypi3</b> below if you wish to build for the RPI2/RPI3.
  
- $ git clone https://github.com/kolibre/setup-scripts
+ $ mkdir vadelma && cd vadelma
  $ repo init -u git://github.com/kolibre/angstrom-manifest -b vadelma
  $ repo sync
  $ MACHINE=raspberrypi . ./setup-environment
