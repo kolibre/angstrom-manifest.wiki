@@ -1,51 +1,8 @@
 Here we describe various issues with Vadelma and how to work around them.
 
-## Unreadable books with windows-1252 encoding
-The toolchain used to build Vadelma is not compiling in support in libxml2 to open XML files with encoding 'windows-1252'. Thus, when a user tries to read a book with this encoding, it fails and the "error in content" message is played.
+## Enable experimental audio driver
 
-If the book is on a local storage media, i.e. USB disk, one can easily change the encoding type and make the book readable. Keep in mind that changing the encoding type may corrupt the book when opened in other players. So make a backup of the book before continuing. This fix works in Vadelma since it is not rendering the text content in a book. Vadelma only plays the audio files in a book.
-
-### Linux
-
-Linux users can run a single command in a terminal and replace the encoding. Open the terminal, go to the directory where the book is and run the command below.
-
-```
-$ sed -i 's/windows-1252/iso-8859-1/' *.smil *.html
-```
-
-### Windows
-
-Windows users have a harder time changing the encoding type. They must open each .smil and .html file in a text editor, search for all occurrences of 'windows-1252' and replace it with 'iso-8859-1'.
-
-## SSH login to Vadelma
-
-Vadelma does not support SSH login by default, but one can alter the file system on the SD-card and setup key-based SSH logins. It requires that you have private-public SSH keys generated and root access to a Linux system with a SD-card reader.
-
-On a Ubuntu machine, do the following steps:
-
-1. Generate keys if you haven't done it already. Follow the instructions here https://help.ubuntu.com/community/SSH/OpenSSH/Keys
-
-2. Insert the SD-card into the Linux machine. Ubuntu automatically mounts the SD-card and if you run the `mount` command you should see something similar to this: Remember to change all occurrences of `<user>` with your username.
-
- ```
- /dev/sdc2 on /media/<user>/7a543578-0ad2-4d1e-9d85-77276892f336 type ext4 (rw,nosuid,nodev,uhelper=udisks2)
- /dev/sdc1 on /media/<user>/raspberrypi type vfat (rw,nosuid,nodev,uid=1000,gid=1000,shortname=mixed,dmask=0077,utf8=1,showexec,flush,uhelper=udisks2)
- ```
-
-3. Copy the public SSH key to the SD-card. Remember to change all occurrences of `<user>` with your username.
-
- ```
- $ sudo mkdir /media/<user>/7a543578-0ad2-4d1e-9d85-77276892f336/home/root/.ssh
- $ sudo chmod 700 /media/<user>/7a543578-0ad2-4d1e-9d85-77276892f336/home/root/.ssh
- $ sudo cp /home/<user>/.ssh/id_rsa.pub /media/<user>/7a543578-0ad2-4d1e-9d85-77276892f336/home/root/.ssh/authorized_keys
- $ sudo chmod 600 /media/<user>/7a543578-0ad2-4d1e-9d85-77276892f336/home/root/.ssh/authorized_keys
- ```
-
-4. Unmount the SD-card, boot up Vadelma and login. Remember to substitute `<raspberrypy-ip>` with the IP address assigned to your RaspberryPi.
-
- ``` 
- $ ssh root@<raspberrypi-ip>
- ```
+The experimental audio driver reduces to background noise on newer Raspberry Pi devices. More info and how to enable it is found on this [blog](https://www.raspberrypi.org/forums/viewtopic.php?f=29&t=136445) post. Remember to first boot Vadelma once with an analog speaker or head phones connected. Once you hear sound you can power off the device and add the `audio_pwm_mode=2` line in the `config.txt` file.
 
 ## Mount USB drives at boot
 
@@ -62,4 +19,4 @@ NAME=usb
 PATH=/media/KINGSTON
 ```
 
-Note: If Vadelma still doesn't detect your USB stick at start you must login to Vadelma (instructions above) and see how it's is mounted by typing command `mount`.
+Note: If Vadelma still doesn't detect your USB stick at start you must login to Vadelma and see how it's is mounted by typing command `mount`.
