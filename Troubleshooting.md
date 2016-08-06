@@ -1,5 +1,9 @@
 Here we describe various issues with Vadelma and how to work around them.
 
+## Login to Vadelma
+
+Attach a HDMI cable and a regular keyboard to the device. When you see a console prompt, type username `root` and press Enter. No password is needed.
+
 ## Enable experimental audio driver
 
 The experimental audio driver reduces to background noise on newer Raspberry Pi devices. More info and how to enable it is found on this [blog](https://www.raspberrypi.org/forums/viewtopic.php?f=29&t=136445) post. Remember to first boot Vadelma once with an analog speaker or head phones connected. Once you hear sound you can power off the device and add the `audio_pwm_mode=2` line in the `config.txt` file.
