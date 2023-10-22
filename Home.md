@@ -4,11 +4,11 @@ This wiki describes how to build, run and configure the Kolibre Vadelma player c
 
 ### Kolibre Vadelma setup
 To build a working Kolibre Vadelma setup you'll need the following:
-• Raspberry Pi, model 2 or 3
-• Micro-USB adapter for power
-• Micro-SD-card for the software (min 256 MB)
-• Numpad (model Deltaco TB-121 is used in the demo, but others will do or a standard keyboard)
-• Speaker (with 3.5 mm jack)
+* Raspberry Pi, model 2 or 3
+* Micro-USB adapter for power
+* Micro-SD-card for the software (min 256 MB)
+* Numpad (model Deltaco TB-121 is used in the demo, but others will do or a standard keyboard)
+* Speaker (with 3.5 mm jack)
 
 Setup details and functionality descriptions can be found [here](https://github.com/kolibre/angstrom-manifest/wiki/Vadelma-setup).
 
