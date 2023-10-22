@@ -20,3 +20,5 @@ In the demo the keys are arranged as follows:
 * Key 9: Home (library)
 
 ![Kolibre_Vadelma_keypad_desc_web](https://github.com/kolibre/angstrom-manifest/assets/1876820/7278fe6c-491f-48f1-a430-dd301eef72c0)
+
+A video demo of the client can be found at the [Kolibre YouTube channel](https://www.youtube.com/watch?v=aGUW_4p6SFY)
