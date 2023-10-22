@@ -3,7 +3,7 @@ To navigate in a book or in the menus with Kolibre Vadelma you will need a contr
 
 The keys on the numpad are arranged in pretty much the same manner as the keys on common DAISY players . The up, down, left, right arrow keys are used to switch navigation level and move back and forth in a publication. The number 5 key is used for play and pause.
 
-In the demo the keys are arranged as follows:
+In the demo [on YouTube](https://www.youtube.com/watch?v=aGUW_4p6SFY) the keys are arranged as follows:
 * Tab-key (upper left corner on this numpad): Start and standby
 * Backslash: Increase volume
 * Star: Decrease volume
@@ -21,4 +21,3 @@ In the demo the keys are arranged as follows:
 
 ![Kolibre_Vadelma_keypad_desc_web](https://github.com/kolibre/angstrom-manifest/assets/1876820/7278fe6c-491f-48f1-a430-dd301eef72c0)
 
-A video demo of the client can be found at the [Kolibre YouTube channel](https://www.youtube.com/watch?v=aGUW_4p6SFY)
